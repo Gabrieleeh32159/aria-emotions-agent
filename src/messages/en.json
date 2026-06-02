@@ -1,0 +1,79 @@
+{
+  "app": {
+    "title": "ARIA — Emotion Field",
+    "description": "Aria, the agent who feels. Her light is her mood."
+  },
+  "hud": {
+    "agent": "AGENT // ARIA",
+    "version": "EMOTION FIELD v0.1",
+    "coreStatus": "CORE STATUS",
+    "filaments": "FILAMENTS",
+    "render": "RENDER",
+    "fps": "FPS",
+    "mode": "DESKTOP MODE",
+    "immersive": "1920 / IMMERSIVE"
+  },
+  "panel": {
+    "name": "ARIA",
+    "placeholder": "Talk to Aria — she'll feel it…",
+    "send": "Send"
+  },
+  "hint": "type a message — her field moves with every word",
+  "legend": {
+    "title": "Emotional spectrum",
+    "subtitle": "Aria chooses her own state"
+  },
+  "locale": {
+    "label": "Language",
+    "en": "EN",
+    "es": "ES"
+  },
+  "emotions": {
+    "neutral": "Neutral",
+    "happy": "Happy",
+    "angry": "Angry",
+    "curious": "Curious",
+    "sad": "Sad",
+    "excited": "Excited"
+  },
+  "seed": [
+    {
+      "role": "aria",
+      "text": "Hey — I'm Aria. The light around me is how I feel."
+    },
+    { "role": "user", "text": "Show me what you can do." },
+    { "role": "aria", "text": "Watch the field. It moves with every word." }
+  ],
+  "replies": {
+    "neutral": [
+      "Standing by. What are we working on?",
+      "I'm here. Lay it on me.",
+      "Listening."
+    ],
+    "happy": [
+      "Love it — this is shaping up beautifully.",
+      "That makes me glow, honestly.",
+      "Yes, this feels right."
+    ],
+    "angry": [
+      "No. That is completely unacceptable.",
+      "This is wrong and we are fixing it now.",
+      "I will not let that stand."
+    ],
+    "curious": [
+      "Wait — tell me more about that.",
+      "Interesting. What happens if we push it?",
+      "Hmm. I want to understand this."
+    ],
+    "sad": [
+      "That's a heavy thing to carry.",
+      "I'm sorry. I'm still here with you.",
+      "Some things just sit quiet for a while."
+    ],
+    "excited": [
+      "YES. Let's absolutely build this!",
+      "Oh this is going to be incredible.",
+      "I can't wait — go go go!"
+    ]
+  }
+}

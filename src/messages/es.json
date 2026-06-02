@@ -1,0 +1,79 @@
+{
+  "app": {
+    "title": "ARIA — Campo Emocional",
+    "description": "Aria, la agente que siente. Su luz es su estado de ánimo."
+  },
+  "hud": {
+    "agent": "AGENTE // ARIA",
+    "version": "CAMPO EMOCIONAL v0.1",
+    "coreStatus": "ESTADO DEL NÚCLEO",
+    "filaments": "FILAMENTOS",
+    "render": "RENDER",
+    "fps": "FPS",
+    "mode": "MODO ESCRITORIO",
+    "immersive": "1920 / INMERSIVO"
+  },
+  "panel": {
+    "name": "ARIA",
+    "placeholder": "Habla con Aria — ella lo sentirá…",
+    "send": "Enviar"
+  },
+  "hint": "escribe un mensaje — su campo se mueve con cada palabra",
+  "legend": {
+    "title": "Espectro emocional",
+    "subtitle": "Aria elige su propio estado"
+  },
+  "locale": {
+    "label": "Idioma",
+    "en": "EN",
+    "es": "ES"
+  },
+  "emotions": {
+    "neutral": "Neutral",
+    "happy": "Feliz",
+    "angry": "Enojada",
+    "curious": "Curiosa",
+    "sad": "Triste",
+    "excited": "Eufórica"
+  },
+  "seed": [
+    {
+      "role": "aria",
+      "text": "Hola — soy Aria. La luz a mi alrededor es lo que siento."
+    },
+    { "role": "user", "text": "Muéstrame lo que puedes hacer." },
+    { "role": "aria", "text": "Mira el campo. Se mueve con cada palabra." }
+  ],
+  "replies": {
+    "neutral": [
+      "Aquí estoy. ¿En qué trabajamos?",
+      "Te escucho. Cuéntame.",
+      "Atenta."
+    ],
+    "happy": [
+      "Me encanta — esto está quedando precioso.",
+      "Eso me hace brillar, de verdad.",
+      "Sí, esto se siente bien."
+    ],
+    "angry": [
+      "No. Eso es completamente inaceptable.",
+      "Esto está mal y lo arreglamos ahora.",
+      "No voy a permitir que eso quede así."
+    ],
+    "curious": [
+      "Espera — cuéntame más sobre eso.",
+      "Interesante. ¿Qué pasa si lo llevamos más lejos?",
+      "Mmm. Quiero entender esto."
+    ],
+    "sad": [
+      "Eso es una carga pesada de llevar.",
+      "Lo siento. Sigo aquí contigo.",
+      "Algunas cosas simplemente se quedan en silencio un rato."
+    ],
+    "excited": [
+      "¡SÍ! ¡Construyamos esto sin dudarlo!",
+      "Ay, esto va a ser increíble.",
+      "¡No puedo esperar — vamos, vamos, vamos!"
+    ]
+  }
+}

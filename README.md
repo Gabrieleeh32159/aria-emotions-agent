@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ARIA — Emotion Field
 
-## Getting Started
+Aria is an agent **with emotions**. Her feelings are rendered as a living canvas
+"emotion field" (radial filaments, halo, orbiting rings, sparks, starfield) that
+shifts color and physics with her state. This is the frontend, ported from the
+`emotion-agent.html` prototype to a modular Next.js app with **mocked services**
+the backend / AI team will replace.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router) · **React 19** · **TypeScript** (strict)
+- **Tailwind CSS v4** (CSS-first `@theme`)
+- **next-intl** — bilingual (English / Spanish), cookie-based locale
+- **Bun** for install / scripts
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
+bun run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Other scripts: `bun run build`, `bun run lint`, `bun run typecheck`, `bun run format`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## The one thing to know: emotion is agent-controlled
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The user **cannot** set Aria's mood. Aria changes her own emotion by emitting a
+`set_emotion` **tool call** mid-response. The UI only reacts to an agent event
+stream — it never decides the emotion itself. The bottom "emotion spectrum" is a
+**read-only** indicator, not a selector.
 
-## Learn More
+### The swap point — `src/lib/agent/`
 
-To learn more about Next.js, take a look at the following resources:
+Everything funnels through one interface (`src/lib/agent/types.ts`):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```ts
+export type AgentEvent =
+  | { type: "tool_call"; name: "set_emotion"; args: { emotion: EmotionKey } }
+  | { type: "text_delta"; text: string }
+  | { type: "done" };
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+export interface AgentService {
+  sendMessage(input: SendMessageInput): AsyncIterable<AgentEvent>;
+}
+```
 
-## Deploy on Vercel
+`mockAgentService` (`src/lib/agent/mock-agent.ts`) simulates a tool-calling LLM:
+it emits `set_emotion` first (the field reacts immediately), then streams the
+reply word-by-word, then `done`. The keyword heuristic in `detect.ts` is a
+stand-in for the model's judgement — **mock only**, not the source of truth.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**To wire the real agent:** implement `AgentService` (e.g. an AI-SDK
+`streamText` call exposing a `set_emotion` tool, fetched via an `/api/chat`
+route) and pass it to `useAriaChat(yourService)`. No component changes needed.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Architecture
+
+```
+src/
+├── app/                  # layout (fonts + i18n provider), page shell, globals.css
+├── components/           # presentational + AriaExperience composition
+│   ├── emotion-field/    # <canvas>
+│   ├── chat/             # panel, header, message list, bubble, input, typing
+│   ├── hud/              # corner readouts
+│   ├── dock/             # EmotionLegend (read-only)
+│   ├── i18n/             # LocaleToggle
+│   └── overlays/         # vignette, grain
+├── context/              # EmotionContext — shared active emotion + CSS vars + engine
+├── hooks/                # useEmotionField (canvas lifecycle), useAriaChat (stream consumer)
+├── lib/
+│   ├── emotion/          # types, configs (physics/color), field-engine (canvas renderer)
+│   └── agent/            # types, mock-agent, detect  ← backend swap lives here
+├── i18n/                 # next-intl request config, locale cookie, setLocale action
+└── messages/             # en.json, es.json (all copy + per-emotion reply pools)
+```
+
+- **`EmotionFieldEngine`** (`lib/emotion/field-engine.ts`) is plain TypeScript —
+  no React — so it's testable and reusable. It lerps smoothly toward a target
+  emotion and respects `prefers-reduced-motion`.
+- **`EmotionContext`** is the single source of truth for the active emotion: it
+  drives the canvas, the `--er/--eg/--eb` CSS variables (all glows/borders), and
+  the legend/HUD.
+
+## i18n
+
+All copy — including Aria's reply pools — lives in `src/messages/{en,es}.json`.
+`src/lib/emotion/emotions.ts` holds physics/color only, no text. The language
+toggle sets a cookie and refreshes in place (no URL change), keeping the
+immersive view intact. Already-sent messages keep their original language;
+new replies use the selected one.
